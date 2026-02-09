@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEAM Moments Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="controls">
+            <h2>⚙️ Control Panel</h2>
+            <p class="instruction">Adjust sliders to unlock "Add Weight"</p>
+            
+            <div class="input-group">
+                <label>Mass: <span id="massVal">0</span> kg</label>
+                <input type="range" id="massInput" min="0" max="50" value="0">
+            </div>
+
+            <div class="input-group">
+                <label>Distance: <span id="distVal">0</span> m</label>
+                <input type="range" id="distInput" min="-4" max="4" step="0.5" value="0">
+            </div>
+
+            <button id="addWeight" disabled>Add Weight to Beam</button>
+            <button id="clearBeam" class="secondary">Reset Simulation</button>
+
+            <div class="data-summary">
+                <h3>System Totals</h3>
+                <p>Status: <strong id="status">Neutral</strong></p>
+                <p>Net Moment: <span id="netMoment">0</span> Nm</p>
+            </div>
+        </aside>
+
+        <main class="sim-space">
+            <div class="visualizer">
+                <div id="beam" class="beam"></div>
+                <div class="pivot"></div>
+            </div>
+            
+            <div class="calc-log">
+                <h3>Calculation Table (Moment = Force × Distance)</h3>
+                <table id="calcTable">
+                    <thead>
+                        <tr>
+                            <th>Object</th>
+                            <th>Force (N)</th>
+                            <th>Dist (m)</th>
+                            <th>Moment (Nm)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
